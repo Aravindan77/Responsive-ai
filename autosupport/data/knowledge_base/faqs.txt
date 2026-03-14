@@ -1,0 +1,113 @@
+================================================================================
+AUTOSUPPORT KNOWLEDGE BASE — FREQUENTLY ASKED QUESTIONS
+================================================================================
+Product: TechFlow SaaS Platform
+Last Updated: 2024-01-01
+================================================================================
+
+--- SECTION: BILLING & PAYMENTS ---
+
+Q: Why was I charged twice this month?
+A: Duplicate charges can occasionally happen due to a payment processing glitch or if a subscription renewal overlapped with a manual payment. Our billing system automatically detects and flags duplicate transactions. If you see two identical charges, please contact support with the transaction IDs and we will issue a full refund within 5–7 business days. The refund will appear on your original payment method.
+
+Q: How do I request a refund?
+A: To request a refund, submit a ticket with your invoice number and the reason for the refund. Refunds are processed within 5–7 business days for credit cards and up to 10 business days for bank transfers. Refunds are available within 30 days of the original charge. After 30 days, only account credits are issued.
+
+Q: Can I change my billing cycle from monthly to annual?
+A: Yes. Go to Settings → Billing → Subscription and click "Switch to Annual". Annual plans save you 20% compared to monthly billing. The switch is prorated — you'll be charged the difference for the remaining days of your current month.
+
+Q: What payment methods do you accept?
+A: We accept Visa, Mastercard, American Express, Discover, PayPal, and bank transfers (ACH) for US customers. Cryptocurrency payments are not supported. For enterprise plans, we also support invoicing with net-30 terms.
+
+Q: My credit card was declined. What should I do?
+A: If your payment fails, check: (1) card expiry date, (2) billing address matches your bank records, (3) sufficient funds, (4) your bank hasn't blocked the charge. Update your card at Settings → Billing → Payment Method. If the issue persists, contact your bank or reach out to our support team.
+
+Q: How do I cancel my subscription?
+A: Go to Settings → Billing → Subscription → Cancel Plan. Cancellation takes effect at the end of your billing period — you retain full access until then. We do not offer pro-rated refunds for mid-cycle cancellations. After cancellation your data is retained for 90 days.
+
+Q: I was charged after canceling my subscription. Is this correct?
+A: If you canceled before the next billing date, you should not have been charged. Please check your cancellation confirmation email. If you were charged after confirmed cancellation, contact us with your cancellation confirmation and we will issue an immediate full refund.
+
+Q: Do you offer discounts for non-profits or educational institutions?
+A: Yes! We offer 50% discount for registered non-profits and 40% for educational institutions. Send proof of eligibility (501(c)(3) letter or .edu email) to billing@techflow.io and we'll apply the discount to your next billing cycle.
+
+--- SECTION: ACCOUNT & ACCESS ---
+
+Q: I forgot my password. How do I reset it?
+A: Click "Forgot Password" on the login page and enter your email address. You'll receive a password reset link within 2 minutes. The link expires after 24 hours. If you don't see the email, check your spam folder. If still not received, contact support with your account email.
+
+Q: My account is locked. How do I unlock it?
+A: Accounts are locked after 5 consecutive failed login attempts for security. To unlock, click "Unlock Account" in the login page and verify via email. If you don't have access to your account email, contact support with your account ID and government-issued ID for manual verification.
+
+Q: How do I enable two-factor authentication (2FA)?
+A: Go to Settings → Security → Two-Factor Authentication. We support authenticator apps (Google Authenticator, Authy) and SMS. Authenticator apps are more secure and recommended. Once enabled, you'll need the 6-digit code at every login.
+
+Q: I lost access to my 2FA device. How do I recover my account?
+A: Use one of the 8 backup codes provided when you set up 2FA. Go to the login page, click "Use backup code" instead of entering the 2FA code. If you've lost all backup codes, contact support with proof of identity. Recovery takes 24–48 hours for security review.
+
+Q: How do I add team members to my account?
+A: Go to Settings → Team → Invite Members. Enter their email address and choose a role: Admin, Editor, or Viewer. They'll receive an invitation email valid for 7 days. The number of seats depends on your plan: Starter (1), Pro (5), Business (25), Enterprise (unlimited).
+
+Q: How do I change the email address on my account?
+A: Go to Settings → Profile → Email. Enter your new email and confirm your password. A verification email will be sent to the new address. The change is effective once you click the link in the verification email. Your old email remains active for 48 hours for security reasons.
+
+Q: Can I have multiple accounts with the same email?
+A: No, each email address can only be associated with one account. If you need separate workspaces, use the team feature or create accounts with different email addresses.
+
+--- SECTION: TECHNICAL & API ---
+
+Q: I'm getting a 429 Too Many Requests error on the API. What does this mean?
+A: A 429 error means you've exceeded your API rate limit. Rate limits by plan: Starter (100 req/min), Pro (500 req/min), Business (2000 req/min), Enterprise (custom). To fix: (1) implement exponential backoff with retry logic, (2) cache responses where possible, (3) batch requests. If you consistently hit limits, consider upgrading your plan.
+
+Q: How do I get an API key?
+A: Go to Settings → API → Generate New Key. Name your key (e.g., "Production"), set expiry (optional), and click Generate. Your API key is shown once — copy and store it securely. Pass it in the Authorization header: `Authorization: Bearer YOUR_API_KEY`.
+
+Q: Why is my API returning 401 Unauthorized?
+A: A 401 error usually means: (1) missing Authorization header, (2) expired API key, (3) revoked API key, (4) incorrect key format. Ensure you're using `Bearer YOUR_API_KEY` in the header. Generate a new key at Settings → API if needed.
+
+Q: Why is my API returning 403 Forbidden?
+A: A 403 error means your account doesn't have permission for that endpoint. Check that your plan includes API access (Starter plan has limited API access), and that your API key has the required scopes enabled.
+
+Q: My webhooks are not being delivered. How do I troubleshoot?
+A: Check: (1) your webhook URL returns HTTP 200 within 5 seconds, (2) your server SSL certificate is valid, (3) your firewall allows our IP range (documented at docs.techflow.io/ips), (4) check the webhook delivery log at Settings → Webhooks → Delivery Log. Failed webhooks are retried 3 times with exponential backoff.
+
+Q: How do I use the sandbox/test environment?
+A: Use `api-sandbox.techflow.io` instead of `api.techflow.io`. Use test API keys (prefix `sk_test_`) from Settings → API → Test Keys. Sandbox data is isolated and reset every 24 hours. All API endpoints work the same with simulated responses.
+
+Q: What are the API response time SLAs?
+A: Our SLA guarantees: P50 < 200ms, P95 < 500ms, P99 < 1s for standard endpoints. Data-heavy endpoints (reports, exports) may take up to 30 seconds. Check status.techflow.io for real-time API status and incident history.
+
+--- SECTION: PLAN UPGRADES & FEATURES ---
+
+Q: What is included in the Pro plan?
+A: Pro plan ($49/month) includes: 5 team seats, 500 API calls/min, 100GB storage, advanced analytics, priority email support, custom integrations, and access to beta features. Compared to Starter ($19/month): 1 seat, 100 API calls/min, 10GB storage, basic analytics, standard support.
+
+Q: How do I upgrade my plan?
+A: Go to Settings → Billing → Upgrade Plan. Select your new plan and confirm payment. Upgrade is instant — you get immediate access to new features. You're charged the prorated difference for the remaining billing period.
+
+Q: What happens if I exceed my storage limit?
+A: You'll receive email warnings at 80% and 95% of your storage limit. At 100%, uploads are blocked but existing data is unaffected. You can free up space by deleting old files or upgrade your plan for more storage. We never automatically delete your data.
+
+Q: Is there a free trial for the Business plan?
+A: Yes! New accounts get a 14-day free trial of the Business plan with full features and no credit card required. After 14 days, you're automatically moved to the free Starter plan unless you enter payment details. Trial extensions (7 days) are available once per account — contact support.
+
+--- SECTION: DATA & PRIVACY ---
+
+Q: How do I export all my data?
+A: Go to Settings → Data → Export. Select the data types (projects, files, activity log, team data) and format (JSON or CSV). Large exports are processed in the background — you'll receive an email with a download link within 1 hour. Download links expire after 7 days.
+
+Q: How do I delete my account permanently?
+A: Go to Settings → Account → Delete Account. This permanently deletes all your data including files, projects, team members, and billing history. This action cannot be undone. If you have an active subscription, it will be canceled immediately with no refund. Data deletion is immediate but may take up to 30 days to purge from backups.
+
+Q: Is my data encrypted?
+A: Yes. All data is encrypted at rest using AES-256 and in transit using TLS 1.3. API keys and passwords are hashed and never stored in plain text. We are SOC 2 Type II certified and GDPR compliant. Data is stored in AWS us-east-1 (US customers) and eu-west-1 (EU customers).
+
+Q: How do I submit a GDPR data access request?
+A: Email privacy@techflow.io with subject "GDPR Data Access Request" from your account email. We'll respond within 30 days (legal requirement) with a full export of all personal data we hold. You can also request data deletion, correction, or portability under GDPR.
+
+Q: Do you sell my data to third parties?
+A: No. We never sell, rent, or share your personal data with third parties for marketing purposes. We share data only with: (1) service providers necessary to run TechFlow (e.g., AWS, Stripe), (2) legal authorities if required by law. Full details in our Privacy Policy at techflow.io/privacy.
+
+================================================================================
+END OF FAQ DOCUMENT
+================================================================================

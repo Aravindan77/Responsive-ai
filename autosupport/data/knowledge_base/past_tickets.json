@@ -1,0 +1,92 @@
+[
+  {
+    "ticket_id": "T001",
+    "category": "billing",
+    "query": "I was charged $49 twice this month. Please refund.",
+    "resolution": "Investigated account. Duplicate charge confirmed due to payment processor retry after bank timeout. Full refund of $49 issued to original payment method. Refund processed within 5 business days. Customer notified via email."
+  },
+  {
+    "ticket_id": "T002",
+    "category": "billing",
+    "query": "I canceled my subscription last week but still got charged.",
+    "resolution": "Verified cancellation email dated 3 days before billing date. Charge was applied in error. Full refund of $19 issued immediately. Confirmed subscription is now fully canceled. Apologized for the inconvenience."
+  },
+  {
+    "ticket_id": "T003",
+    "category": "account",
+    "query": "I can't log in. It says my account is locked.",
+    "resolution": "Account locked after 5 failed login attempts (security policy). Sent account unlock email to registered address. Customer verified email and unlocked account successfully. Advised customer to use 'Forgot Password' if they cannot remember credentials."
+  },
+  {
+    "ticket_id": "T004",
+    "category": "account",
+    "query": "I forgot my password and the reset email is not coming.",
+    "resolution": "Checked email logs — reset email sent successfully. Advised customer to check spam/junk folder. Customer found email in spam. Password reset completed successfully. Suggested adding noreply@techflow.io to safe senders."
+  },
+  {
+    "ticket_id": "T005",
+    "category": "technical",
+    "query": "My API calls are returning 429 errors since this morning.",
+    "resolution": "Reviewed API usage logs. Customer on Starter plan (100 req/min limit) making 350+ req/min. Explained rate limits by plan. Provided code example for exponential backoff. Offered Pro plan upgrade at $49/month for 500 req/min limit. Customer upgraded successfully."
+  },
+  {
+    "ticket_id": "T006",
+    "category": "technical",
+    "query": "Getting 401 Unauthorized on all API calls. Key was working yesterday.",
+    "resolution": "Checked API key status — key was expired (90-day expiry set). Customer was unaware of key expiry settings. Guided customer to generate new API key at Settings → API. New key generated and tested successfully. Advised to set longer expiry or no expiry for production keys."
+  },
+  {
+    "ticket_id": "T007",
+    "category": "upgrade",
+    "query": "What plan do I need for more than 5 team seats?",
+    "resolution": "Current plan is Pro (5 seats). Explained Business plan ($99/month) includes 25 seats and Enterprise plan (custom pricing) includes unlimited seats. Provided feature comparison table. Customer chose Business plan. Upgraded immediately with prorated billing."
+  },
+  {
+    "ticket_id": "T008",
+    "category": "upgrade",
+    "query": "Can I get a free trial of the Business plan?",
+    "resolution": "Customer was on free Starter plan (never activated trial). Activated 14-day Business plan free trial for the account. No credit card required. Sent email confirmation with trial end date and feature highlights. Reminder will be sent 3 days before trial ends."
+  },
+  {
+    "ticket_id": "T009",
+    "category": "data",
+    "query": "I need to export all my data before closing my account.",
+    "resolution": "Guided customer to Settings → Data → Export. Selected all data types (projects, files, activity log). Export queued — download link sent to email within 45 minutes. Confirmed customer received and downloaded data. Then processed account deletion as requested."
+  },
+  {
+    "ticket_id": "T010",
+    "category": "data",
+    "query": "Is my personal data GDPR compliant? I'm in the EU.",
+    "resolution": "Confirmed TechFlow is fully GDPR compliant. Data for EU customers is stored in AWS eu-west-1. Provided links to Privacy Policy and DPA (Data Processing Agreement). Offered to send full GDPR data export within 30 days as required by law. Customer satisfied."
+  },
+  {
+    "ticket_id": "T011",
+    "category": "billing",
+    "query": "How do I switch from monthly to annual billing to save money?",
+    "resolution": "Guided customer to Settings → Billing → Subscription → Switch to Annual. Explained 20% annual discount and prorated billing for current month. Customer confirmed the switch. New annual charge of $470.40 (vs $49 × 12 = $588) applied. Savings of $117.60/year confirmed."
+  },
+  {
+    "ticket_id": "T012",
+    "category": "account",
+    "query": "I lost my 2FA device and can't log in to my account.",
+    "resolution": "Unable to use authenticator app or SMS. Verified identity via email + account details. Located backup codes — customer was unaware they existed. Guided customer through backup code login. Successfully authenticated. Advised to store backup codes safely. 2FA reconfigured on new device."
+  },
+  {
+    "ticket_id": "T013",
+    "category": "technical",
+    "query": "My webhooks are failing. The payload is not reaching my server.",
+    "resolution": "Checked webhook delivery logs. Server returning 504 (timeout). Customer's server was taking 8 seconds to respond (limit is 5 seconds). Advised to acknowledge webhook immediately and process asynchronously. Customer implemented fix. Webhook delivery now 100% successful."
+  },
+  {
+    "ticket_id": "T014",
+    "category": "billing",
+    "query": "Do you have a non-profit discount? We are a registered charity.",
+    "resolution": "Verified non-profit status via uploaded 501(c)(3) letter. Applied 50% non-profit discount to account. New Pro plan charge: $24.50/month (vs $49). Discount applied from next billing cycle. Sent confirmation email. Customer very grateful."
+  },
+  {
+    "ticket_id": "T015",
+    "category": "technical",
+    "query": "I am getting 403 Forbidden errors when trying to use the reporting API.",
+    "resolution": "Reviewed account — customer on Starter plan which does not include API access to reporting endpoints. Reporting API is a Pro+ feature. Offered upgrade to Pro plan ($49/month) for API access. Customer upgraded. Provided API documentation for reporting endpoints. Issue resolved."
+  }
+]
